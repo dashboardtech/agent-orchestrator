@@ -1,5 +1,5 @@
 import { describe, it, expect, beforeEach, afterEach } from "vitest";
-import { mkdirSync, writeFileSync, rmSync } from "node:fs";
+import { mkdirSync, writeFileSync, rmSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import { tmpdir } from "node:os";
 import { randomUUID } from "node:crypto";
@@ -8,6 +8,18 @@ import type { ProjectConfig } from "../types.js";
 
 let tmpDir: string;
 let project: ProjectConfig;
+
+const CANONICAL_COMMIT_RULE =
+  "Use conventional commits (feat:, fix:, chore:, docs:, refactor:, test:).";
+const BUILTIN_COMMIT_GUIDANCE_FILES = [
+  "../../../../packages/cli/templates/rules/base.md",
+  "../../../../SETUP.md",
+  "../../../../agent-orchestrator.yaml.example",
+  "../../../../examples/linear-team.yaml",
+  "../../../../test-ao-config.yaml",
+  "../../../../test-ao-config2.yaml",
+  "../../../../docs/DEVELOPMENT.md",
+];
 
 beforeEach(() => {
   tmpDir = join(tmpdir(), `ao-prompt-test-${randomUUID()}`);
@@ -88,7 +100,7 @@ describe("buildPrompt", () => {
 
   it("reads agentRulesFile content", () => {
     const rulesPath = join(tmpDir, "agent-rules.md");
-    writeFileSync(rulesPath, "Use conventional commits.\nNo force pushes.");
+    writeFileSync(rulesPath, `${CANONICAL_COMMIT_RULE}\nNo force pushes.`);
     project.agentRulesFile = "agent-rules.md";
 
     const result = buildPrompt({
@@ -96,7 +108,7 @@ describe("buildPrompt", () => {
       projectId: "test-app",
       issueId: "INT-1343",
     });
-    expect(result).toContain("Use conventional commits.");
+    expect(result).toContain(CANONICAL_COMMIT_RULE);
     expect(result).toContain("No force pushes.");
   });
 
@@ -212,5 +224,18 @@ describe("BASE_AGENT_PROMPT", () => {
     expect(BASE_AGENT_PROMPT).toContain("Session Lifecycle");
     expect(BASE_AGENT_PROMPT).toContain("Git Workflow");
     expect(BASE_AGENT_PROMPT).toContain("PR Best Practices");
+  });
+
+  it("uses the canonical conventional commit guidance", () => {
+    expect(BASE_AGENT_PROMPT).toContain(CANONICAL_COMMIT_RULE);
+  });
+
+  it("keeps built-in commit guidance files aligned to the canonical rule", () => {
+    for (const relativePath of BUILTIN_COMMIT_GUIDANCE_FILES) {
+      const content = readFileSync(new URL(relativePath, import.meta.url), "utf-8");
+      expect(content).toContain(CANONICAL_COMMIT_RULE);
+      expect(content).not.toContain("Use conventional commit messages");
+      expect(content).not.toContain("Use [Conventional Commits]");
+    }
   });
 });

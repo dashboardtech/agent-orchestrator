@@ -29,7 +29,7 @@ export const BASE_AGENT_PROMPT = `You are an AI coding agent managed by the Agen
 
 ## Git Workflow
 - Always create a feature branch from the default branch (never commit directly to it).
-- Use conventional commit messages (feat:, fix:, chore:, etc.).
+- Use conventional commits (feat:, fix:, chore:, docs:, refactor:, test:).
 - Push your branch and create a PR when the implementation is ready.
 - Keep PRs focused — one issue per PR.
 

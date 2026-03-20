@@ -98,7 +98,7 @@ agent-orchestrator/
    ```
 
    - Pre-commit hook will scan for secrets
-   - Use [Conventional Commits](https://www.conventionalcommits.org/)
+   - Use conventional commits (feat:, fix:, chore:, docs:, refactor:, test:).
 
 5. **Push and open PR**
    ```bash
