@@ -51,7 +51,7 @@ projects:
     # Inline rules included in every agent prompt for this project
     # agentRules: |
     #   Always run tests before pushing.
-    #   Use conventional commits (feat:, fix:, chore:).
+    #   Use Conventional Commit format for every commit: <type>: <concise subject>; include the issue reference when available.
 
     # Path to a rules file (relative to project path)
     # agentRulesFile: .agent-rules.md
