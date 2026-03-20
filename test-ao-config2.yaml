@@ -15,11 +15,11 @@ projects:
     agentRules: >-
       Always run tests before pushing.
 
-      Use conventional commits (feat:, fix:, chore:, docs:, refactor:, test:).
+      Use Conventional Commit format for every commit: <type>(scope): <concise imperative subject> (scope optional; use types like feat, fix, chore, docs, refactor, or test).
 
-      Link issue numbers in commit messages.
+      Keep commit subjects concise and imperative.
 
-      Write clear commit messages that explain WHY, not just WHAT.
+      When a task or issue ID exists, include it in the commit body or trailers.
 
 
       Use TypeScript strict mode.
