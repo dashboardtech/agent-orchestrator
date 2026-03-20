@@ -19,4 +19,4 @@ projects:
     agentRules: |
       Always link Linear tickets in commit messages.
       Run tests before pushing.
-      Use conventional commits (feat:, fix:, chore:).
+      Use conventional commits (feat:, fix:, chore:, docs:, refactor:, test:).

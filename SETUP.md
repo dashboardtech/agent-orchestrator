@@ -244,7 +244,7 @@ projects:
   my-app:
     agentRules: |
       Always run tests before pushing.
-      Use conventional commits (feat:, fix:, chore:).
+      Use conventional commits (feat:, fix:, chore:, docs:, refactor:, test:).
       Link issue numbers in commit messages.
 ```
 
@@ -699,7 +699,7 @@ projects:
   my-app:
     agentRules: |
       Always run tests before pushing.
-      Use conventional commits.
+      Use conventional commits (feat:, fix:, chore:, docs:, refactor:, test:).
 ```
 
 **External file:**
