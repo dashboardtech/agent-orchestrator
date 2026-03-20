@@ -6,6 +6,9 @@ import { randomUUID } from "node:crypto";
 import { buildPrompt, BASE_AGENT_PROMPT } from "../prompt-builder.js";
 import type { ProjectConfig } from "../types.js";
 
+const CANONICAL_COMMIT_RULE =
+  "Use Conventional Commit format for every commit: <type>: <concise subject>; include the issue reference when available.";
+
 let tmpDir: string;
 let project: ProjectConfig;
 
@@ -88,7 +91,7 @@ describe("buildPrompt", () => {
 
   it("reads agentRulesFile content", () => {
     const rulesPath = join(tmpDir, "agent-rules.md");
-    writeFileSync(rulesPath, "Use conventional commits.\nNo force pushes.");
+    writeFileSync(rulesPath, `${CANONICAL_COMMIT_RULE}\nNo force pushes.`);
     project.agentRulesFile = "agent-rules.md";
 
     const result = buildPrompt({
@@ -96,7 +99,7 @@ describe("buildPrompt", () => {
       projectId: "test-app",
       issueId: "INT-1343",
     });
-    expect(result).toContain("Use conventional commits.");
+    expect(result).toContain(CANONICAL_COMMIT_RULE);
     expect(result).toContain("No force pushes.");
   });
 
@@ -212,5 +215,6 @@ describe("BASE_AGENT_PROMPT", () => {
     expect(BASE_AGENT_PROMPT).toContain("Session Lifecycle");
     expect(BASE_AGENT_PROMPT).toContain("Git Workflow");
     expect(BASE_AGENT_PROMPT).toContain("PR Best Practices");
+    expect(BASE_AGENT_PROMPT).toContain(CANONICAL_COMMIT_RULE);
   });
 });
