@@ -88,7 +88,10 @@ describe("buildPrompt", () => {
 
   it("reads agentRulesFile content", () => {
     const rulesPath = join(tmpDir, "agent-rules.md");
-    writeFileSync(rulesPath, "Use conventional commits.\nNo force pushes.");
+    writeFileSync(
+      rulesPath,
+      "Use Conventional Commit format for every commit: <type>(scope): <concise imperative subject>.\nNo force pushes.",
+    );
     project.agentRulesFile = "agent-rules.md";
 
     const result = buildPrompt({
@@ -96,7 +99,9 @@ describe("buildPrompt", () => {
       projectId: "test-app",
       issueId: "INT-1343",
     });
-    expect(result).toContain("Use conventional commits.");
+    expect(result).toContain(
+      "Use Conventional Commit format for every commit: <type>(scope): <concise imperative subject>.",
+    );
     expect(result).toContain("No force pushes.");
   });
 
@@ -212,5 +217,11 @@ describe("BASE_AGENT_PROMPT", () => {
     expect(BASE_AGENT_PROMPT).toContain("Session Lifecycle");
     expect(BASE_AGENT_PROMPT).toContain("Git Workflow");
     expect(BASE_AGENT_PROMPT).toContain("PR Best Practices");
+    expect(BASE_AGENT_PROMPT).toContain(
+      "Write every commit in Conventional Commit format: <type>(scope): <concise imperative subject>",
+    );
+    expect(BASE_AGENT_PROMPT).toContain(
+      "When a task or issue ID exists, include it in the commit body or trailers.",
+    );
   });
 });

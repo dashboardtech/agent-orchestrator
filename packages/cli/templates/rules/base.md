@@ -1,4 +1,4 @@
 Always run tests before pushing.
-Use conventional commits (feat:, fix:, chore:, docs:, refactor:, test:).
-Link issue numbers in commit messages.
-Write clear commit messages that explain WHY, not just WHAT.
+Use Conventional Commit format for every commit: <type>(scope): <concise imperative subject> (scope optional; use types like feat, fix, chore, docs, refactor, or test).
+Keep commit subjects concise and imperative.
+When a task or issue ID exists, include it in the commit body or trailers.

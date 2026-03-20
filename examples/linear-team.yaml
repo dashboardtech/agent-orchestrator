@@ -17,6 +17,6 @@ projects:
 
     # Custom rules for agents
     agentRules: |
-      Always link Linear tickets in commit messages.
       Run tests before pushing.
-      Use conventional commits (feat:, fix:, chore:).
+      Use Conventional Commit format for every commit: <type>(scope): <concise imperative subject> (scope optional; use types like feat, fix, chore, docs, refactor, or test).
+      When a task or issue ID exists, include it in the commit body or trailers.

@@ -244,8 +244,8 @@ projects:
   my-app:
     agentRules: |
       Always run tests before pushing.
-      Use conventional commits (feat:, fix:, chore:).
-      Link issue numbers in commit messages.
+      Use Conventional Commit format for every commit: <type>(scope): <concise imperative subject> (scope optional; use types like feat, fix, chore, docs, refactor, or test).
+      When a task or issue ID exists, include it in the commit body or trailers.
 ```
 
 Or reference an external file:
@@ -699,7 +699,8 @@ projects:
   my-app:
     agentRules: |
       Always run tests before pushing.
-      Use conventional commits.
+      Use Conventional Commit format for every commit: <type>(scope): <concise imperative subject> (scope optional; use types like feat, fix, chore, docs, refactor, or test).
+      When a task or issue ID exists, include it in the commit body or trailers.
 ```
 
 **External file:**
