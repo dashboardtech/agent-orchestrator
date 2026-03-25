@@ -13,7 +13,7 @@ projects:
   ao:
     name: Agent Orchestrator
     repo: ComposioHQ/agent-orchestrator
-    path: ~/agent-orchestrator
+    path: ~/Developer/agent-orchestrator
     defaultBranch: main
     sessionPrefix: ao
     scm:
@@ -24,5 +24,37 @@ projects:
     symlinks: [.claude]
     postCreate:
       - "pnpm install"
+    agentConfig:
+      permissions: skip
+
+  dispatch:
+    name: Master Dispatch
+    repo: dashboardtech/master-dispatch
+    path: ~/Developer/master-dispatch
+    defaultBranch: main
+    sessionPrefix: md
+    scm:
+      plugin: github
+    tracker:
+      plugin: github
+    symlinks: [.claude, .env]
+    postCreate:
+      - "python -m venv .venv && source .venv/bin/activate && pip install -r requirements.txt 2>/dev/null || true"
+    agentConfig:
+      permissions: skip
+
+  tax:
+    name: Master Services Tax System
+    repo: dashboardtech/Master_Services_Tax_System
+    path: ~/projects/master-services-tax-system
+    defaultBranch: main
+    sessionPrefix: tax
+    scm:
+      plugin: github
+    tracker:
+      plugin: github
+    symlinks: [.claude, .env]
+    postCreate:
+      - "python -m venv .venv && source .venv/bin/activate && pip install -r requirements.txt 2>/dev/null || true"
     agentConfig:
       permissions: skip
